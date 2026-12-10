@@ -123,7 +123,7 @@ jobs:
           filters+="drawtext=fontfile=${FONT_BOLD}:text='www.skym3u.dev':fontcolor=#facc15:fontsize=16:x=1012:y=78:shadowcolor=black@0.85:shadowx=1:shadowy=1,"
           filters+="drawbox=x=0:y=674:w=1280:h=46:color=black@0.72:t=fill,"
           filters+="drawbox=x=0:y=674:w=1280:h=2:color=#facc15@0.85:t=fill,"
-          filters+="drawtext=fontfile=${FONT_BOLD}:text='${ESCAPED_MSG}':fontcolor=white:fontsize=20:x=w-mod(t*140\,w+tw):y=687:shadowcolor=black@0.85:shadowx=1:shadowy=1"
+          filters+="drawtext=fontfile=${FONT_BOLD}:text='${ESCAPED_MSG}':fontcolor=white:fontsize=20:x=w-mod(t*110\,w+tw):y=687:shadowcolor=black@0.85:shadowx=1:shadowy=1"
 
           if [[ "${INCLUDE_AUDIO:-true}" == "true" ]]; then
             ffmpeg -hide_banner -loglevel error -y \
