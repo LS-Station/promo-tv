@@ -137,11 +137,11 @@ jobs:
 
           [V4+ Styles]
           Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-          Style: Ticker,Noto Sans Bengali,44,&H00FFFFFF,&H000000FF,&H00000000,&H88000000,0,0,0,0,100,100,0,0,1,2,1,7,20,20,12,1
+          Style: Ticker,Noto Sans Bengali,36,&H00FFFFFF,&H000000FF,&H00000000,&H88000000,0,0,0,0,100,100,0,0,1,2,1,7,20,20,12,1
 
           [Events]
           Format: Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-          Dialogue: 0,0:00:00.00,0:01:00.00,Ticker,,0,0,0,,{\bord2\shad1\blur0.3\move(1280,658,-3300,658)}${ASS_MSG}
+          Dialogue: 0,0:00:00.00,0:01:00.00,Ticker,,0,0,0,,{\bord2\shad1\blur0.3\move(1280,672,-3300,672)}${ASS_MSG}
           EOF
           sed -i 's/^          //' build/ticker.ass
 
@@ -151,8 +151,8 @@ jobs:
           filters+="drawbox=x=992:y=32:w=5:h=76:color=#38bdf8@0.95:t=fill,"
           filters+="drawtext=fontfile=${FONT_BOLD}:text='SKYM3U':fontcolor=white:fontsize=28:x=1012:y=42:shadowcolor=black@0.85:shadowx=2:shadowy=2,"
           filters+="drawtext=fontfile=${FONT_BOLD}:text='www.skym3u.dev':fontcolor=#facc15:fontsize=16:x=1012:y=78:shadowcolor=black@0.85:shadowx=1:shadowy=1,"
-          filters+="drawbox=x=0:y=636:w=1280:h=84:color=black@0.78:t=fill,"
-          filters+="drawbox=x=0:y=636:w=1280:h=3:color=#facc15@0.95:t=fill,"
+          filters+="drawbox=x=0:y=652:w=1280:h=68:color=black@0.78:t=fill,"
+          filters+="drawbox=x=0:y=652:w=1280:h=3:color=#facc15@0.95:t=fill,"
           filters+="subtitles=build/ticker.ass:fontsdir=."
 
           if [[ "${INCLUDE_AUDIO:-true}" == "true" ]]; then
