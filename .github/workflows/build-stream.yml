@@ -100,6 +100,7 @@ jobs:
           FONT_REG="/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
           test -f "$FONT_BOLD"
           test -f "$FONT_REG"
+          test -f "font.ttf"
 
           # Read scrolling text from messages.txt safely for FFmpeg drawtext
           if [[ -f "messages.txt" ]]; then
@@ -121,9 +122,9 @@ jobs:
           filters+="drawbox=x=992:y=32:w=5:h=76:color=#38bdf8@0.95:t=fill,"
           filters+="drawtext=fontfile=${FONT_BOLD}:text='SKYM3U':fontcolor=white:fontsize=28:x=1012:y=42:shadowcolor=black@0.85:shadowx=2:shadowy=2,"
           filters+="drawtext=fontfile=${FONT_BOLD}:text='www.skym3u.dev':fontcolor=#facc15:fontsize=16:x=1012:y=78:shadowcolor=black@0.85:shadowx=1:shadowy=1,"
-          filters+="drawbox=x=0:y=674:w=1280:h=46:color=black@0.72:t=fill,"
-          filters+="drawbox=x=0:y=674:w=1280:h=2:color=#facc15@0.85:t=fill,"
-          filters+="drawtext=fontfile=${FONT_BOLD}:text='${ESCAPED_MSG}':fontcolor=white:fontsize=20:x=w-mod(t*110\,w+tw):y=687:shadowcolor=black@0.85:shadowx=1:shadowy=1"
+          filters+="drawbox=x=0:y=646:w=1280:h=74:color=black@0.78:t=fill,"
+          filters+="drawbox=x=0:y=646:w=1280:h=3:color=#facc15@0.95:t=fill,"
+          filters+="drawtext=fontfile=font.ttf:text_shaping=1:text='${ESCAPED_MSG}':fontcolor=white:fontsize=32:x=w-mod(t*110\,w+tw):y=660:shadowcolor=black@0.85:shadowx=1:shadowy=1"
 
           if [[ "${INCLUDE_AUDIO:-true}" == "true" ]]; then
             ffmpeg -hide_banner -loglevel error -y \
