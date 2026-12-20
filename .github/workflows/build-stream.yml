@@ -138,7 +138,7 @@ jobs:
 
           [V4+ Styles]
           Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-          Style: Ticker,Noto Sans Bengali,72,&H00FFFFFF,&H000000FF,&H00000000,&H88000000,0,0,0,0,100,100,0,0,1,2,1,7,20,20,12,1
+          Style: Ticker,Noto Sans Bengali,84,&H00FFFFFF,&H000000FF,&H00000000,&H88000000,-1,0,0,0,100,100,0,0,1,2,1,7,20,20,12,1
 
           [Events]
           Format: Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
