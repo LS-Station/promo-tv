@@ -102,6 +102,19 @@ jobs:
           test -f "$FONT_REG"
           test -f "font.ttf"
 
+          mkdir -p build/fonts
+          cp font.ttf build/fonts/font.ttf
+          cat > build/fonts.conf <<EOF
+          <?xml version="1.0"?>
+          <!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
+          <fontconfig>
+            <dir>${GITHUB_WORKSPACE}/build/fonts</dir>
+            <cachedir>${RUNNER_TEMP}/fontconfig-cache</cachedir>
+          </fontconfig>
+          EOF
+          sed -i 's/^          //' build/fonts.conf
+          export FONTCONFIG_FILE="${GITHUB_WORKSPACE}/build/fonts.conf"
+
           # Read scrolling text from messages.txt safely for FFmpeg drawtext
           if [[ -f "messages.txt" ]]; then
             RAW_MSG="$(tr '\r\n' ' ' < messages.txt | sed -E 's/[[:space:]]+/ /g; s/^[[:space:]]+//; s/[[:space:]]+$//')"
@@ -113,8 +126,24 @@ jobs:
             RAW_MSG="Skym3u Official Stream  |  Visit www.skym3u.dev"
           fi
 
-          # Escape characters that have special meaning in FFmpeg drawtext options
-          ESCAPED_MSG="$(printf '%s' "$RAW_MSG" | sed -e 's/\\/\\\\/g' -e 's/:/\\:/g' -e "s/'/\\\\'/g" -e 's/\[/\\[/g' -e 's/\]/\\]/g' -e 's/%/%%/g')"
+          ASS_MSG="$(printf '%s' "$RAW_MSG" | sed -e 's/\\/\\\\/g' -e 's/{/\\{/g' -e 's/}/\\}/g')"
+          cat > build/ticker.ass <<EOF
+          [Script Info]
+          ScriptType: v4.00+
+          PlayResX: 1280
+          PlayResY: 720
+          WrapStyle: 2
+          ScaledBorderAndShadow: yes
+
+          [V4+ Styles]
+          Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+          Style: Ticker,Noto Sans Bengali,34,&H00FFFFFF,&H000000FF,&H00000000,&H88000000,0,0,0,0,100,100,0,0,1,2,1,7,20,20,12,1
+
+          [Events]
+          Format: Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+          Dialogue: 0,0:00:00.00,0:01:00.00,Ticker,,0,0,0,,{\bord2\shad1\blur0.3\move(1280,675,-3300,675)}${ASS_MSG}
+          EOF
+          sed -i 's/^          //' build/ticker.ass
 
           # Crisp, high-visibility TV channel bug on the top-right + bottom ticker from messages.txt
           filters="scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,setsar=1,"
@@ -124,7 +153,7 @@ jobs:
           filters+="drawtext=fontfile=${FONT_BOLD}:text='www.skym3u.dev':fontcolor=#facc15:fontsize=16:x=1012:y=78:shadowcolor=black@0.85:shadowx=1:shadowy=1,"
           filters+="drawbox=x=0:y=646:w=1280:h=74:color=black@0.78:t=fill,"
           filters+="drawbox=x=0:y=646:w=1280:h=3:color=#facc15@0.95:t=fill,"
-          filters+="drawtext=fontfile=font.ttf:text_shaping=1:text='${ESCAPED_MSG}':fontcolor=white:fontsize=32:x=w-mod(t*110\,w+tw):y=660:shadowcolor=black@0.85:shadowx=1:shadowy=1"
+          filters+="subtitles=build/ticker.ass:fontsdir=."
 
           if [[ "${INCLUDE_AUDIO:-true}" == "true" ]]; then
             ffmpeg -hide_banner -loglevel error -y \
